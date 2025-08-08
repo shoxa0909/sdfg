@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FastAPI + HTML</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            text-align: center;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            margin: auto;
+            max-width: 400px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>FastAPI dan kelgan ma'lumot</h2>
+        <p id="data">Yuklanmoqda...</p>
+    </div>
+
+    <script>
+        fetch("https://SIZNING-API-URL.onrender.com/info")
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("data").innerText =
+                    `Loyiha: ${data.project}\nMuallif: ${data.author}\nHolat: ${data.status}`;
+            })
+            .catch(err => {
+                document.getElementById("data").innerText = "Xatolik: API ulanmayapti";
+            });
+    </script>
+</body>
+</html>
